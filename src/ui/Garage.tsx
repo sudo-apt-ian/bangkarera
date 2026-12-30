@@ -4,7 +4,7 @@ import { computeStats, MAX_LEVEL, PART_META, upgradeCost, type UpgradePart } fro
 import type { BoatConfig, Pattern, SaveData } from "../game/types";
 
 const HULLS = ["#b97a4b", "#8e5a3c", "#c9c1a8", "#2f5d73", "#b83a32", "#3c5a45", "#6b4a75", "#d8cfae"];
-const ACCENTS = ["#b83a32", "#e0b24a", "#2f6f9f", "#e6ddd0", "#3c5a45", "#c98334"];
+const ACCENTS = ["#b83a32", "#e0b24a", "#2f6f9f", "#f2efe6", "#e6ddd0", "#3c5a45", "#c98334"];
 const PATTERNS: Array<{ value: Pattern; label: string }> = [
   { value: "none", label: "Clean" },
   { value: "stripes", label: "Stripes" },

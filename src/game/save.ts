@@ -12,7 +12,7 @@ export const DEFAULT_CONFIG: BoatConfig = {
   name: "Bangka ng Bayan",
   number: "07",
   hullColor: "#b97a4b",
-  accentColor: "#b83a32",
+  accentColor: "#f2efe6",
   pattern: "stripes",
   flag: true,
   levels: { hull: 0, katig: 0, propulsion: 0, handling: 0 },
