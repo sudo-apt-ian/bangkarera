@@ -2,6 +2,7 @@ import { chromium } from "playwright-core";
 import fs from "node:fs";
 
 const OUT = "C:/Users/Ian/AppData/Local/hermes/cache/scratch/bangka-sea";
+const QUALITY = process.env.QUALITY || "normal";
 fs.mkdirSync(OUT, { recursive: true });
 
 const browser = await chromium.launch({
@@ -23,14 +24,14 @@ async function stats(file) {
 }
 
 // Menu scene
-await page.goto("http://localhost:5181/?quality=normal", { waitUntil: "domcontentloaded" });
+await page.goto(`http://localhost:5181/?quality=${QUALITY}`, { waitUntil: "domcontentloaded" });
 await page.waitForTimeout(7000);
 await page.addStyleTag({ content: ".menu-shade, .menu-intro { display: none !important; }" });
 await page.waitForTimeout(1000);
 await page.screenshot({ path: `${OUT}/menu.png` });
 
 // Quick race
-await page.goto("http://localhost:5181/?quality=normal", { waitUntil: "domcontentloaded" });
+await page.goto(`http://localhost:5181/?quality=${QUALITY}`, { waitUntil: "domcontentloaded" });
 await page.waitForTimeout(5000);
 await page.getByRole("button", { name: /Quick Race/ }).first().click();
 await page.waitForSelector(".hud-top", { timeout: 15000 });

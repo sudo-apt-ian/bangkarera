@@ -32,6 +32,7 @@ function Water({
   const mat = useMemo(
     () =>
       new THREE.ShaderMaterial({
+        defines: { DETAIL_OCTAVES: quality === "high" ? "3" : "2" },
         uniforms: {
           uTime: { value: 0 },
           uSunDir: { value: new THREE.Vector3(1, 0.82, 0.45).normalize() },
@@ -151,7 +152,7 @@ function Water({
 
             vec3 n = normalize(vNormal);
             vec2 g = vec2(0.0);
-            for (int o = 0; o < 3; o++) {
+            for (int o = 0; o < DETAIL_OCTAVES; o++) {
               float scale = 0.055 * pow(2.0, float(o));
               vec2 q = p * scale + vec2(
                 uTime * (0.035 + 0.012 * float(o)),
@@ -218,7 +219,7 @@ function Water({
           }
         `,
       }),
-    [shores],
+    [shores, quality],
   );
 
   useFrame(({ clock }) => {
